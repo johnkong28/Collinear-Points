@@ -1,3 +1,6 @@
+import java.util.Arrays;
+import java.util.Comparator;
+
 /******************************************************************************
  *  FastCollinearPoints.java                          *** STUDENT FILE ***
  *
@@ -52,8 +55,60 @@ public class FastCollinearPoints {
      * @throws IllegalArgumentException if points is null, contains null,
      *         or contains a repeated point
      */
+    private int ahmaunt = 0;
+
+    private LineSegment[] Segs;
+
     public FastCollinearPoints(Point[] points) {
         // TODO
+        if (points == null){
+            throw new IllegalArgumentException("e");
+        }
+        int Cise = points.length;
+
+
+        Point[] temp = new Point[Cise];
+        Point[] dupedPoints = new Point[Cise];
+        for (int i = 0; i < Cise;i++){
+            if (points[i]==null){
+                throw new IllegalArgumentException("e");
+            }
+            dupedPoints[i] = points[i];
+            temp[i] = points[i];
+        }
+        Arrays.sort(dupedPoints);
+        Arrays.sort(temp);
+        Segs = new LineSegment[Cise*100];
+        double Sloap = -100;
+        for (int i = 0; i < Cise; i++){
+            if (i < Cise-1 && dupedPoints[i].compareTo(dupedPoints[i+1])==0){
+                throw new IllegalArgumentException("e");
+            }
+            Point p = dupedPoints[i];
+            Arrays.sort(temp);
+            Arrays.sort(temp, p.slopeOrder());
+
+            for (int j = 1; j < Cise-2; j++){
+                if (p.compareTo(temp[j])>0){
+                    Sloap = p.slopeTo(temp[j]);
+                    continue;
+                }
+                if (p.slopeTo(temp[j]) != Sloap && p.slopeTo(temp[j]) == p.slopeTo(temp[j+1]) && p.slopeTo(temp[j]) == p.slopeTo(temp[j+2])){
+                    int ct = 2;
+                    while ((j+ct<Cise) && p.slopeTo(temp[j]) == p.slopeTo(temp[j+ct])){
+                        ct++;
+
+                    }
+
+                    LineSegment seg = new LineSegment(p,temp[j+ct-1]);
+                    Segs[ahmaunt] = seg;
+                    ahmaunt++;
+                    j = j+ct;
+
+                }
+            }
+        }
+
     }
 
     /**
@@ -61,7 +116,8 @@ public class FastCollinearPoints {
      */
     public int numberOfSegments() {
         // TODO: replace this line with your code
-        return 0;
+        return ahmaunt;
+
     }
 
     /**
@@ -69,6 +125,11 @@ public class FastCollinearPoints {
      */
     public LineSegment[] segments() {
         // TODO: replace this line with your code
-        return new LineSegment[0];
+        LineSegment[] finalSegs = new LineSegment[ahmaunt];
+        for (int i = 0; i <ahmaunt; i++){
+            finalSegs[i] = Segs[i];
+        }
+
+        return finalSegs;
     }
 }

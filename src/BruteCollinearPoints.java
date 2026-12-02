@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 /******************************************************************************
  *  BruteCollinearPoints.java                         *** STUDENT FILE ***
  *
@@ -39,8 +41,41 @@ public class BruteCollinearPoints {
      * @throws IllegalArgumentException if points is null, contains null,
      *         or contains a repeated point
      */
+    private int amount = 0;
+    private LineSegment[] Segs;
     public BruteCollinearPoints(Point[] points) {
         // TODO
+        if (points == null){
+            throw new IllegalArgumentException("e");
+        }
+        int Cise = points.length;
+        Point[] dupedPoints = new Point[Cise];
+        for (int i = 0; i < Cise;i++){
+            if (points[i]==null){
+                throw new IllegalArgumentException("e");
+            }
+            dupedPoints[i] = points[i];
+        }
+        Arrays.sort(dupedPoints);
+
+        Segs = new LineSegment[Cise];
+        for (int i = 0; i < Cise; i++){
+            if (i < Cise-1 && dupedPoints[i].compareTo(dupedPoints[i+1])==0){
+                throw new IllegalArgumentException("e");
+            }
+            for (int j = i+1; j < Cise; j++){
+                for (int k = j+1; k < Cise; k++){
+                    for (int l = k+1; l < Cise; l++){
+
+                        if (dupedPoints[i].slopeTo(dupedPoints[j]) == dupedPoints[i].slopeTo(dupedPoints[k]) && dupedPoints[i].slopeTo(dupedPoints[j]) == dupedPoints[i].slopeTo(dupedPoints[l])){
+                            Segs[amount] = new LineSegment(dupedPoints[i], dupedPoints[l]);
+                            amount++;
+                        }
+                    }
+                }
+            }
+        }
+
     }
 
     /**
@@ -48,7 +83,7 @@ public class BruteCollinearPoints {
      */
     public int numberOfSegments() {
         // TODO: replace this line with your code
-        return 0;
+        return amount;
     }
 
     /**
@@ -56,6 +91,10 @@ public class BruteCollinearPoints {
      */
     public LineSegment[] segments() {
         // TODO: replace this line with your code
-        return new LineSegment[0];
+        LineSegment[] Segmas = new LineSegment[amount];
+        for (int i = 0; i < amount; i++){
+            Segmas[i] = Segs[i];
+        }
+        return Segmas;
     }
 }
